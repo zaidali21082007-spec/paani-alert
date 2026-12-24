@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paani Alert — Karachi Water &amp; Flood-Risk Monitor</title>
+    <meta
+      name="description"
+      content="Community-powered water shortage, pipe leakage, flooding, and 24-hour rain risk reporting for Karachi residents."
+    />
+    <meta
+      property="og:title"
+      content="Paani Alert — Karachi Water &amp; Flood-Risk Monitor"
+    />
+    <meta
+      property="og:description"
+      content="Report and track water shortages, leakages, flooding, no-supply areas, and 24-hour rain alerts across Karachi."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('paani-alert-theme');
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
